@@ -1,0 +1,32 @@
+{
+  "site": {
+    "title": "Morpheus Community Plugins",
+    "subtitle": "Community-built plugins for Morpheus"
+  },
+  "items": [
+    {
+      "name": "Harvester",
+      "github": "https://github.com/rbmorph/morpheus-cloud-harvester",
+      "icon": "icons/harvester.svg",
+      "version": "auto",
+      "tags": ["plugin", "cloud", "harvester", "hci"],
+      "description": "Adds SUSE Harvester HCI as a cloud: syncs hosts, networks, images and VMs, and provisions and manages VMs."
+    },
+    {
+      "name": "Network VMs Tab",
+      "github": "https://github.com/rbmorph/morpheus-vms-by-network-plugin",
+      "icon": "icons/network-vms.svg",
+      "version": "auto",
+      "tags": ["plugin", "networking", "tab"],
+      "description": "Adds a VMs tab to each network's detail page listing the virtual machines on that network."
+    },
+    {
+      "name": "Tenant Snapshot Report",
+      "github": "https://github.com/rbmorph/morpheus-snapshot-report",
+      "icon": "icons/snapshot-report.svg",
+      "version": "auto",
+      "tags": ["plugin", "report", "snapshots"],
+      "description": "A report that lists the snapshots on every instance in a tenant."
+    }
+  ]
+}

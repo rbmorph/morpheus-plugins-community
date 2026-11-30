@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Morpheus Community Plugins</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand" id="site-title">Morpheus Community Plugins</h1>
+  </header>
+
+  <div class="disclaimer" role="note">
+    <strong>Disclaimer:</strong> This site and the plugins listed here are community projects and are not affiliated with,
+    endorsed by, or supported by Hewlett Packard Enterprise (HPE) or Morpheus. Use them at your own risk.
+  </div>
+
+  <main>
+    <p class="subtitle" id="site-subtitle"></p>
+    <div class="search">
+      <input id="search" type="search" placeholder="Search by name, tag or description" aria-label="Search">
+      <span class="search-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 9.5 16a6.5 6.5 0 0 0 4.2-1.6l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+      </span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No matches.</p>
+  </main>
+
+  <footer class="site-footer">
+    Not affiliated with HPE or Morpheus. All product names and trademarks belong to their respective owners.
+  </footer>
+
+  <template id="card-template">
+    <article class="card">
+      <div class="logo"><img alt="" loading="lazy"></div>
+      <h2 class="name"><a target="_blank" rel="noopener"></a></h2>
+      <p class="desc"></p>
+      <ul class="tags"></ul>
+      <div class="footer">
+        <div class="buttons">
+          <a class="download" rel="noopener">Download</a>
+          <a class="repo" target="_blank" rel="noopener" title="View the project on GitHub">Repo</a>
+        </div>
+        <span class="version"></span>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
