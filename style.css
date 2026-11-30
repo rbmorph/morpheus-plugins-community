@@ -19,12 +19,20 @@ body {
 
 /* ---------- top bar ---------- */
 .topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 0 26px;
   background: var(--bar);
   border-top: 2px solid #333;
   border-bottom: 1px solid var(--border);
 }
 .brand { margin: 0; font-size: 22px; font-weight: 700; color: var(--accent); padding: 16px 0; }
+
+.submit {
+  white-space: nowrap; text-decoration: none; font-size: 14px; font-weight: 600;
+  color: #fff; background: var(--accent);
+  padding: 8px 16px; border-radius: 20px;
+}
+.submit:hover { background: #133a55; }
 
 .disclaimer {
   margin: 18px 26px 0;

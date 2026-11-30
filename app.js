@@ -123,6 +123,9 @@ function render() {
     const fixedUrl = /^https?:/i.test(item.download || "") ? item.download : null;
     dl.href = fixedUrl || (item.github ? `${item.github.replace(/\/$/, "")}/releases/latest` : "#");
     ver.textContent = item.version && item.version !== "auto" ? item.version : "";
+    if (item.reviewed) {
+      ver.title = `Reviewed ${item.reviewed}` + (item.sha256 ? `\nSHA-256: ${item.sha256}` : "");
+    }
 
     if (gh && (!fixedUrl || item.version === "auto")) {
       if (item.version === "auto") ver.textContent = "…";
@@ -149,6 +152,8 @@ fetch("plugins.json", { cache: "no-cache" })
       document.getElementById("site-title").textContent = data.site.title;
     }
     document.getElementById("site-subtitle").textContent = data.site?.subtitle || "";
+    const submit = document.getElementById("submit-link");
+    if (data.site?.submitUrl) { submit.href = data.site.submitUrl; submit.hidden = false; }
     state.items = (data.items || []).sort((a, b) => a.name.localeCompare(b.name));
     render();
   })

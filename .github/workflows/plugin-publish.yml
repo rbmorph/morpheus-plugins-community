@@ -1,0 +1,74 @@
+# When a maintainer adds the "approved" label, re-checks that the release file is the exact one
+# that was reviewed, adds it to plugins.json, and publishes the site.
+# The "rejected" label closes the submission.
+name: Publish approved plugin
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+jobs:
+  publish:
+    if: >-
+      github.event.label.name == 'approved' &&
+      (contains(github.event.issue.labels.*.name, 'plugin-submission') ||
+       contains(github.event.issue.labels.*.name, 'plugin-update'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # One publish at a time, so two approvals can't overwrite each other's plugins.json change.
+    concurrency:
+      group: publish-plugins-json
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: pip install --quiet "pillow>=11,<13"
+
+      - name: Add the plugin to plugins.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          SENDER: ${{ github.event.sender.login }}
+        run: python3 scripts/plugin_review.py approve --issue "$ISSUE" --sender "$SENDER"
+
+      - name: Commit and push
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add plugins.json icons
+          git commit --quiet --file "$RUNNER_TEMP/commit-msg.txt"
+          git pull --quiet --rebase origin "$BRANCH"
+          git push --quiet origin "HEAD:$BRANCH"
+
+      - name: Close the issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: python3 scripts/plugin_review.py finish --issue "$ISSUE"
+
+  reject:
+    if: >-
+      github.event.label.name == 'rejected' &&
+      (contains(github.event.issue.labels.*.name, 'plugin-submission') ||
+       contains(github.event.issue.labels.*.name, 'plugin-update'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Close the issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: python3 scripts/plugin_review.py reject --issue "$ISSUE"

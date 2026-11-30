@@ -1,0 +1,62 @@
+name: Submit a plugin
+description: Submit a public Morpheus plugin to be listed on the site after review.
+title: "Plugin submission: "
+labels: ["plugin-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing your plugin! When you submit this form:
+
+        1. Automated checks run on your repository and its latest release, and the results are posted on this issue within a few minutes.
+        2. A maintainer reviews the code and the results.
+        3. Once approved, the plugin is added to the site automatically, pinned to the release that was reviewed. Later releases go through the same review before the site offers them.
+
+        **Requirements:** the repository must be public, and its latest GitHub release must have the plugin `.jar` attached, built from the source in the repository. Nothing in your repository is built or run during the checks; they only read the files.
+
+        To fix something after submitting, edit this issue and the checks run again.
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub repository
+      description: The plugin's public repository.
+      placeholder: https://github.com/your-name/your-plugin
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Plugin name
+      description: As it should appear on the site (up to 60 characters).
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: Description
+      description: One sentence on what the plugin does (up to 200 characters).
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: Comma-separated, lowercase. Up to 8.
+      placeholder: plugin, cloud, backup
+  - type: input
+    id: icon
+    attributes:
+      label: Icon URL
+      description: Optional. A direct https link to a PNG or JPG logo, ideally square and at least 128px. SVG isn't accepted. If left blank, your GitHub avatar is used.
+      placeholder: https://raw.githubusercontent.com/your-name/your-plugin/main/logo.png
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmations
+      options:
+        - label: I am the author or a maintainer of this plugin.
+          required: true
+        - label: The release .jar is built from the source code in this repository.
+          required: true
+        - label: I understand the site lists plugins with a notice that they're community projects, not affiliated with HPE or Morpheus, and used at your own risk.
+          required: true
