@@ -6,6 +6,21 @@
   },
   "items": [
     {
+      "name": "Guest OS Updates",
+      "github": "https://github.com/rbmorph/morpheus-guest-os-updates-plugin",
+      "icon": "icons/guest-os-updates.svg",
+      "version": "auto",
+      "tags": [
+        "plugin",
+        "patching",
+        "compliance",
+        "linux",
+        "windows",
+        "report"
+      ],
+      "description": "Patch compliance for Linux and Windows guests: checks for and installs OS updates through the Morpheus agent with SSH/WinRM fallback, update groups with maintenance windows, trend charts and a compliance report."
+    },
+    {
       "name": "Harvester",
       "github": "https://github.com/rbmorph/morpheus-cloud-harvester",
       "icon": "icons/harvester.svg",
